@@ -265,10 +265,10 @@ export default function App() {
 
       {/* ── HERO ── */}
       <section
+        className="sg-hero"
         style={{
           minHeight: '100vh',
           position: 'relative',
-          padding: '140px 40px 60px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
@@ -342,6 +342,7 @@ export default function App() {
             textTransform: 'uppercase',
             letterSpacing: '.16em',
             display: 'flex',
+            flexWrap: 'wrap',
             gap: '14px',
             alignItems: 'center',
             color: 'var(--ink-soft)',
@@ -382,10 +383,10 @@ export default function App() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1], delay: 0.1 }}
+          className="sg-h1"
           style={{
             ...SA,
             fontWeight: 700,
-            fontSize: 'clamp(64px, 11.5vw, 196px)',
             lineHeight: 0.9,
             letterSpacing: '-0.045em',
             margin: 0,
@@ -498,14 +499,13 @@ export default function App() {
         }}
       >
         <div
-          className="anim-marquee"
+          className="anim-marquee sg-marquee-track"
           style={{
             display: 'flex',
             gap: '60px',
             whiteSpace: 'nowrap',
             ...SA,
             fontWeight: 700,
-            fontSize: '64px',
             letterSpacing: '-0.04em',
             lineHeight: 1,
             color: 'var(--brown)',
@@ -537,7 +537,7 @@ export default function App() {
       </div>
 
       {/* ── SERVICES ── */}
-      <section id="services" style={{ padding: '120px 40px 80px' }}>
+      <section id="services" className="sg-section">
         <SecHead
           num="01 / Services"
           title={
@@ -617,14 +617,13 @@ export default function App() {
           ].map((svc, i) => (
             <Reveal key={svc.label} delay={i * 0.1}>
               <article
-                className="pillow-card"
+                className="pillow-card sg-pillow-card"
                 style={{
                   background: 'var(--paper-2)',
                   borderRadius: '36px',
                   padding: '36px 30px',
                   position: 'relative',
                   overflow: 'hidden',
-                  minHeight: '440px',
                   display: 'flex',
                   flexDirection: 'column',
                   boxShadow: '0 1px 0 #fffefb inset, 0 18px 40px rgba(35,26,20,0.03)',
@@ -646,14 +645,8 @@ export default function App() {
                   <span>{svc.time}</span>
                 </div>
                 <h3
-                  style={{
-                    ...SA,
-                    fontWeight: 700,
-                    fontSize: '42px',
-                    lineHeight: 0.97,
-                    letterSpacing: '-0.04em',
-                    margin: '0 0 12px',
-                  }}
+                  className="sg-service-h3"
+                  style={{ ...SA, fontWeight: 700 }}
                 >
                   {svc.h3}
                 </h3>
@@ -720,7 +713,8 @@ export default function App() {
       {/* ── WORK ── */}
       <section
         id="work"
-        style={{ padding: '120px 40px 80px', background: 'var(--paper-2)' }}
+        className="sg-section"
+        style={{ background: 'var(--paper-2)' }}
       >
         <SecHead
           num="02 / Selected work"
@@ -850,14 +844,8 @@ export default function App() {
                   }}
                 >
                   <h3
-                    style={{
-                      ...SA,
-                      fontWeight: 700,
-                      fontSize: '36px',
-                      lineHeight: 1,
-                      letterSpacing: '-0.035em',
-                      margin: 0,
-                    }}
+                    className="sg-work-h3"
+                    style={{ ...SA, fontWeight: 700 }}
                   >
                     {c.title}
                   </h3>
@@ -911,7 +899,7 @@ export default function App() {
       </section>
 
       {/* ── PROCESS ── */}
-      <section id="process" style={{ padding: '120px 40px 80px' }}>
+      <section id="process" className="sg-section">
         <SecHead
           num="03 / Process"
           title={
@@ -1024,7 +1012,8 @@ export default function App() {
       {/* ── VOICES ── */}
       <section
         id="voices"
-        style={{ padding: '120px 40px 80px', background: 'var(--paper-2)' }}
+        className="sg-section"
+        style={{ background: 'var(--paper-2)' }}
       >
         <SecHead
           num="04 / Voices"
@@ -1055,11 +1044,11 @@ export default function App() {
           ]
           const pill = (name: string, cat: string, accent = false) => (
             <span
+              className="sg-marquee-pill"
               style={{
                 background: accent ? 'var(--peach-deep)' : 'var(--paper)',
                 color: accent ? 'var(--paper)' : 'var(--ink)',
                 border: '1px solid var(--rule)',
-                padding: '14px 22px',
                 borderRadius: '999px',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -1067,7 +1056,6 @@ export default function App() {
                 flexShrink: 0,
                 ...SA,
                 fontWeight: 500,
-                fontSize: '18px',
                 letterSpacing: '-0.02em',
               }}
             >
@@ -1080,7 +1068,7 @@ export default function App() {
           const row1 = [...clients, ...clients]
           const row2 = [...[...clients].reverse(), ...[...clients].reverse()]
           return (
-            <div style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: '12px', margin: '0 -40px' }}>
+            <div className="sg-marquee-wrap" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div className="anim-marquee" style={{ display: 'flex', gap: '12px', whiteSpace: 'nowrap', animationDuration: '28s' }}>
                 {row1.map(([n, c], i) => <span key={i}>{pill(n, c, i % 7 === 3)}</span>)}
               </div>
@@ -1182,16 +1170,15 @@ export default function App() {
           background:
             'radial-gradient(120% 100% at 80% 0%, #ffd1aa 0%, var(--peach) 30%, var(--peach-deep) 70%, var(--brown) 100%)',
           color: 'var(--paper)',
-          padding: '120px 60px 80px',
           position: 'relative',
           overflow: 'hidden',
         }}
       >
         <h2
+          className="sg-contact-h2"
           style={{
             ...SA,
             fontWeight: 700,
-            fontSize: 'clamp(56px, 10vw, 168px)',
             lineHeight: 0.88,
             letterSpacing: '-0.05em',
             margin: '0 0 32px',
@@ -1377,12 +1364,8 @@ export default function App() {
 
       {/* ── FOOTER ── */}
       <footer
+        className="sg-footer"
         style={{
-          padding: '30px 40px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '14px',
           ...MO,
           fontSize: '12px',
           color: 'var(--ink-soft)',
