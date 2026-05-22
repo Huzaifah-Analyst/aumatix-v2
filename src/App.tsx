@@ -1038,11 +1038,9 @@ export default function App() {
           right="A few recent ones. Full list on request."
           bg="var(--paper)"
         />
-        <div
-          className="clients-grid"
-          style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '14px' }}
-        >
-          {[
+        {/* Dual scrolling marquee — works on all screen sizes */}
+        {(() => {
+          const clients = [
             ['SaaS Startup', 'Web Design'],
             ['E-commerce Brand', 'Web + AI'],
             ['UK Agency', 'Lead Gen'],
@@ -1054,42 +1052,44 @@ export default function App() {
             ['Digital Marketing Co.', 'Automation'],
             ['Tech Consultancy', 'Web Design'],
             ['Healthcare Clinic', 'AI Agent'],
-            ['+ more clients', 'Inquire →'],
-          ].map(([name, cat]) => (
-            <div
-              key={name}
-              className="cpill"
+          ]
+          const pill = (name: string, cat: string, accent = false) => (
+            <span
               style={{
-                background: 'var(--paper)',
-                padding: '18px 22px',
-                borderRadius: '24px',
+                background: accent ? 'var(--peach-deep)' : 'var(--paper)',
+                color: accent ? 'var(--paper)' : 'var(--ink)',
+                border: '1px solid var(--rule)',
+                padding: '14px 22px',
+                borderRadius: '999px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '10px',
+                flexShrink: 0,
                 ...SA,
                 fontWeight: 500,
-                fontSize: '20px',
+                fontSize: '18px',
                 letterSpacing: '-0.02em',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: '12px',
               }}
             >
-              <span>{name}</span>
-              <small
-                className="cpill-cat"
-                style={{
-                  ...MO,
-                  fontSize: '11px',
-                  color: 'var(--ink-soft)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '.1em',
-                  fontWeight: 400,
-                }}
-              >
+              {name}
+              <small style={{ ...MO, fontSize: '11px', opacity: 0.6, textTransform: 'uppercase', letterSpacing: '.1em', fontWeight: 400 }}>
                 {cat}
               </small>
+            </span>
+          )
+          const row1 = [...clients, ...clients]
+          const row2 = [...[...clients].reverse(), ...[...clients].reverse()]
+          return (
+            <div style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: '12px', margin: '0 -40px' }}>
+              <div className="anim-marquee" style={{ display: 'flex', gap: '12px', whiteSpace: 'nowrap', animationDuration: '28s' }}>
+                {row1.map(([n, c], i) => <span key={i}>{pill(n, c, i % 7 === 3)}</span>)}
+              </div>
+              <div className="anim-marquee" style={{ display: 'flex', gap: '12px', whiteSpace: 'nowrap', animationDuration: '34s', animationDirection: 'reverse' }}>
+                {row2.map(([n, c], i) => <span key={i}>{pill(n, c, i % 7 === 5)}</span>)}
+              </div>
             </div>
-          ))}
-        </div>
+          )
+        })()}
 
         {/* Testimonials */}
         <div
