@@ -70,8 +70,8 @@ function NavItem({ label, href = '#' }: { label: string; href?: string }) {
         </span>
       ) : (
         <>
-          <span key={`out-${cycle}`} className="animate-fly-out-up">{label}</span>
-          <span key={`in-${cycle}`} className="animate-fly-in-up absolute">{label}</span>
+          <span key={`out-${cycle}`} className="animate-fly-out-up text-white/64">{label}</span>
+          <span key={`in-${cycle}`} className="animate-fly-in-up absolute text-white/64">{label}</span>
         </>
       )}
     </a>
